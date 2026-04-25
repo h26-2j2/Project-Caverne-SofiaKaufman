@@ -19217,7 +19217,7 @@ MonoBehaviour:
     m_SingletonActionBindings:
     - m_Name: 
       m_Id: e7537cd0-0957-4e35-8022-0f141596cf4c
-      m_Path: <Mouse>/rightButton
+      m_Path: <Keyboard>/b
       m_Interactions: 
       m_Processors: 
       m_Groups: 

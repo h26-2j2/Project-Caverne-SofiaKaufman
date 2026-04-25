@@ -8,6 +8,6 @@ public class GestionScene : MonoBehaviour
 
     public void DemarrerJeu()
     {
-        SceneManager.LoadScene(sceneJeu);
+        SceneManager.LoadScene(1);
     }
 }

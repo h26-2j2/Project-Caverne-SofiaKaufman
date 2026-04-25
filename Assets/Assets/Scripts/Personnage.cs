@@ -10,7 +10,7 @@ public class Personnage : MonoBehaviour
     public InputAction actionTir;
 
     // AJOUTER UNE ACTION POUR LE DASH 👇
-
+    bool estEnDash = false;
 
     [Header("Déplacement horizontal")]
     float inputDeplacement;
@@ -37,7 +37,7 @@ public class Personnage : MonoBehaviour
     // AJOUTER LES VARIABLES NÉCESSAIRES POUR LE DASH 👇
     public InputAction actionDash;
     bool inputDash;
-    public float forceDash = 10f;
+    public float forceDash = 20f;
 
     [Header("Sons")]
     public AudioClip sonSaut;
@@ -88,7 +88,10 @@ public class Personnage : MonoBehaviour
         inputSaut = actionSaut.WasPressedThisFrame();
         inputTir = actionTir.WasPressedThisFrame();
         //DÉTECTER LA TOUCHE POUR LE DASH ICI 👇
-        inputDash = actionDash.WasPressedThisFrame();
+        if (actionDash.WasPressedThisFrame())
+        {
+            inputDash = true; ;
+        }
 
         //Vérification du sol
         estAuSol = Physics2D.Raycast(transform.position, Vector2.down, 0.4f, coucheSol);
@@ -159,7 +162,7 @@ public class Personnage : MonoBehaviour
     private void FixedUpdate()
     {
         //Changement de la vitesse de déplacement
-        if (inputDeplacement != 0)
+        if (!estEnDash && inputDeplacement != 0)
         {
             rb.linearVelocityX = inputDeplacement * vitesseDeplacement;
         }
@@ -184,6 +187,9 @@ public class Personnage : MonoBehaviour
 
             rb.AddForce(new Vector2(sens * forceDash, 0f), ForceMode2D.Impulse);
 
+            estEnDash = true;
+            Invoke("FinDash", 0.2f);
+
             inputDash = false;
         }
     }
@@ -198,4 +204,11 @@ public class Personnage : MonoBehaviour
             SceneManager.LoadScene(sceneActuelle.name);
         }
     }
+    void FinDash()
+    {
+        estEnDash = false;
+    }
+
+
 }
+
